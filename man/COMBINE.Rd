@@ -3,69 +3,186 @@
 \docType{data}
 \name{COMBINE}
 \alias{COMBINE}
-\title{COMBINE: Mammal Trait Database}
+\title{COMBINE Mammal Trait Data}
 \format{
-A data frame with the following columns:
+A data frame with 6,234 rows and 43 variables:
 \describe{
-  \item{species}{Species name}
-  \item{genus}{Genus name}
-  \item{family}{Taxonomic family}
-  \item{adult_mass_g}{Body mass of an adult individual in grams}
-  \item{adult_brain_mass_g}{Weight of the brain of an adult individual in grams}
-  \item{adult_body_length_mm}{Total length from tip of the nose to anus or base of the tail of an adult individual in millimeters}
-  \item{adult_forearm_length_mm}{Total length from elbow to wrist of an adult individual in millimeters, specific to order Chiroptera}
-  \item{max_longevity_d}{Maximum reported age at death for the species in days}
-  \item{maturity_d}{The amount of time needed to reach sexual maturity in days}
-  \item{female_maturity_d}{The amount of time needed for a female to reach sexual maturity in days}
-  \item{male_maturity_d}{Age at which females give birth to their first litter or their young attach to teats in days}
-  \item{age_first_reproduction_d}{Age at first reproduction in days}
-  \item{gestation_length_d}{Length of time of fetal growth in days}
-  \item{teat_number_n}{Total number of teats present in an individual of the species}
-  \item{litter_size_n}{Number of offspring born per litter per female}
-  \item{litters_per_year_n}{Number of litters per female per year}
-  \item{interbirth_interval_d}{Time between reproduction events in days}
-  \item{neonate_mass_g}{Weight of an individual at birth in grams}
-  \item{weaning_age_d}{Age at which primary nutritional dependency on the mother ends and independent foraging begins in days}
-  \item{weaning_mass_g}{Weight at weaning in grams}
-  \item{generation_length_d}{Average age of parents of the current cohort in days}
-  \item{dispersal_km}{The distance an animal travels between its place of birth to the place where it reproduces in kilometers}
-  \item{density_n_km2}{Number of individuals of the species per squared kilometer}
-  \item{home_range_km2}{Size of the area within which everyday activities of individuals or groups of individuals are typically restricted in km2}
-  \item{social_group_n}{Number of individuals in a group that spends most of their daily time together}
-  \item{dphy_invertebrate}{Percentage of the diet composed of invertebrates}
-  \item{dphy_vertebrate}{Percentage of the diet composed of vertebrates}
-  \item{dphy_plant}{Percentage of the diet composed of plants and/or fungi}
-  \item{det_inv}{Percentage of the diet composed of invertebrates}
-  \item{det_vend}{Percentage of the diet composed of mammals, birds}
-  \item{det_vect}{Percentage of the diet composed of reptiles, snakes, amphibians, salamanders}
-  \item{det_vfish}{Percentage of the diet composed of fish}
-  \item{det_vunk}{Percentage of the diet composed of vertebrates – general or unknown}
-  \item{det_scav}{Percentage of the diet composed of scavenge, garbage, offal, carcasses, trawlers, carrion}
-  \item{det_fruit}{Percentage of the diet composed of fruit, drupes}
-  \item{det_nect}{Percentage of the diet composed of nectar, pollen, plant exudates, gums}
-  \item{det_seed}{Percentage of the diet composed of seed, maize, nuts, spores, wheat, grains}
-  \item{det_plantother}{Percentage of the diet composed of other plant elements}
-  \item{det_diet_breadth_n}{Number of prevalent EltonTraits dietary categories consumed at 20 percent or more}
-  \item{upper_elevation_m}{Upper elevation limit at which the species can be found in meters}
-  \item{lower_elevation_m}{Lower elevation limit at which the species can be found in meters}
-  \item{altitude_breadth_m}{Difference between the upper and lower elevation limits of a species in meters}
-  \item{habitat_breadth_n}{Number of distinct suitable level 1 IUCN habitats}
+  \item{species}{
+    Character. Full binomial species name.
+  }
+  \item{genus}{
+    Character. Genus name.
+  }
+  \item{family}{
+    Character. Taxonomic family.
+  }
+  \item{adult_mass_g}{
+    Numeric. Adult body mass, g.
+  }
+  \item{adult_brain_mass_g}{
+    Numeric. Adult brain mass, g.
+  }
+  \item{adult_body_length_mm}{
+    Numeric. Adult body length from the tip of the nose to the anus or
+    base of the tail, mm.
+  }
+  \item{adult_forearm_length_mm}{
+    Numeric. Adult forearm length from the elbow to the wrist, mm.
+    This variable applies to bats.
+  }
+  \item{max_longevity_d}{
+    Numeric. Maximum reported lifespan, days.
+  }
+  \item{maturity_d}{
+    Numeric. Age at sexual maturity, days.
+  }
+  \item{female_maturity_d}{
+    Numeric. Age at which a female reaches sexual maturity, days.
+  }
+  \item{male_maturity_d}{
+    Numeric. Age at which a male reaches sexual maturity, days.
+  }
+  \item{age_first_reproduction_d}{
+    Numeric. Age at which a female first gives birth or the young first
+    attach to the teats, days.
+  }
+  \item{gestation_length_d}{
+    Numeric. Duration of gestation, days.
+  }
+  \item{teat_number_n}{
+    Numeric. Number of teats.
+  }
+  \item{litter_size_n}{
+    Numeric. Number of offspring per litter per female.
+  }
+  \item{litters_per_year_n}{
+    Numeric. Number of litters per female per year.
+  }
+  \item{interbirth_interval_d}{
+    Numeric. Time between successive reproductive events, days.
+  }
+  \item{neonate_mass_g}{
+    Numeric. Body mass at birth, g.
+  }
+  \item{weaning_age_d}{
+    Numeric. Age at which primary nutritional dependence on the mother
+    ends, days.
+  }
+  \item{weaning_mass_g}{
+    Numeric. Body mass at weaning, g.
+  }
+  \item{generation_length_d}{
+    Numeric. Mean age of the parents of the current cohort, days.
+  }
+  \item{dispersal_km}{
+    Numeric. Distance between the natal location and the location of
+    reproduction, km.
+  }
+  \item{density_n_km2}{
+    Numeric. Population density, individuals per square kilometre.
+  }
+  \item{home_range_km2}{
+    Numeric. Area used for the routine activities of an individual or
+    social group, square kilometres.
+  }
+  \item{social_group_n}{
+    Numeric. Number of individuals in a social group.
+  }
+  \item{dphy_invertebrate}{
+    Numeric. Broad diet fraction composed of invertebrates, percent.
+  }
+  \item{dphy_vertebrate}{
+    Numeric. Broad diet fraction composed of vertebrates, percent.
+  }
+  \item{dphy_plant}{
+    Numeric. Broad diet fraction composed of plants or fungi, percent.
+  }
+  \item{det_inv}{
+    Numeric. Detailed diet fraction composed of invertebrates, percent.
+  }
+  \item{det_vend}{
+    Numeric. Detailed diet fraction composed of endothermic vertebrates,
+    including mammals and birds, percent.
+  }
+  \item{det_vect}{
+    Numeric. Detailed diet fraction composed of ectothermic vertebrates,
+    including reptiles and amphibians, percent.
+  }
+  \item{det_vfish}{
+    Numeric. Detailed diet fraction composed of fish, percent.
+  }
+  \item{det_vunk}{
+    Numeric. Detailed diet fraction composed of unspecified vertebrates,
+    percent.
+  }
+  \item{det_scav}{
+    Numeric. Detailed diet fraction composed of scavenged material or
+    carrion, percent.
+  }
+  \item{det_fruit}{
+    Numeric. Detailed diet fraction composed of fruits or drupes, percent.
+  }
+  \item{det_nect}{
+    Numeric. Detailed diet fraction composed of nectar, pollen, or plant
+    exudates, percent.
+  }
+  \item{det_seed}{
+    Numeric. Detailed diet fraction composed of seeds, grains, nuts, or
+    spores, percent.
+  }
+  \item{det_plantother}{
+    Numeric. Detailed diet fraction composed of other plant material,
+    percent.
+  }
+  \item{det_diet_breadth_n}{
+    Numeric. Number of detailed EltonTraits diet categories that each
+    contribute at least 20 percent of the diet.
+  }
+  \item{upper_elevation_m}{
+    Numeric. Upper known elevational limit, m.
+  }
+  \item{lower_elevation_m}{
+    Numeric. Lower known elevational limit, m.
+  }
+  \item{altitude_breadth_m}{
+    Numeric. Difference between the upper and lower elevational limits, m.
+  }
+  \item{habitat_breadth_n}{
+    Numeric. Number of distinct suitable level 1 IUCN habitat categories.
+  }
 }
+}
+\source{
+COMBINE data repository:
+\doi{10.6084/m9.figshare.13028255.v4}
 }
 \usage{
 COMBINE
 }
 \description{
-A comprehensive dataset of mammalian traits compiled from multiple sources,
-providing detailed ecological and biological information for various mammal species.
+A processed subset of the COMBINE database containing 40 quantitative
+mammal traits and ecological attributes. The dataset contains one record
+for each of 6,234 extant or recently extinct mammal species.
+}
+\details{
+Species names, trait values, and units follow the COMBINE database. This
+processed dataset contains one record per species. No additional unit
+conversions, trait transformations, or imputations were applied.
 }
 \examples{
 data(COMBINE)
-head(COMBINE)
+
+dim(COMBINE)
+head(COMBINE[, c("species", "adult_mass_g", "maturity_d")])
+
 }
 \references{
-Soria, C. D., M. Pacifici, M. Di Marco, S. M. Stephen, and C. Rondinini. (2021).
-COMBINE: a coalesced mammal database of intrinsic and extrinsic traits.
-Ecology, 102(6):e03344. \doi{10.1002/ecy.3344}
+Soria, C. D., Pacifici, M., Di Marco, M., Stephen, S. M., and
+Rondinini, C. (2021). COMBINE: a coalesced mammal database of
+intrinsic and extrinsic traits. \emph{Ecology}, 102, e03344.
+\doi{10.1002/ecy.3344}
+
+Users of individual traits should also consult and cite the relevant
+underlying data sources listed in the COMBINE data repository.
 }
 \keyword{datasets}

@@ -1,44 +1,92 @@
-#' AVONET Bird Morphological Dataset
+#' Bird Morphological Traits from AVONET
 #'
-#' @description
-#' Comprehensive morphological dataset for bird species, including taxonomic information
-#' from BirdLife International and detailed morphological measurements.
+#' A species-level compilation of 11 quantitative morphological traits
+#' obtained from AVONET. The dataset also includes genus and family
+#' information based on BirdLife International taxonomy. Each row
+#' represents one bird species.
 #'
-#' @format A data frame with 11,009 rows and 14 columns, where each row represents a bird species:
+#' @format A data frame with 11,009 rows and 14 variables:
 #' \describe{
-#'   \item{species}{Species scientific name}
-#'   \item{genus}{Genus name}
-#'   \item{family}{Family name, according to BirdLife International taxonomy}
-#'   \item{Beak.Length_Culmen}{Length from beak tip to skull base, in millimeters}
-#'   \item{Beak.Length_Nares}{Length from nostril anterior edge to beak tip, in millimeters}
-#'   \item{Beak.Width}{Beak width at the anterior edge of nostrils, in millimeters}
-#'   \item{Beak.Depth}{Beak depth at the anterior edge of nostrils, in millimeters}
-#'   \item{Tarsus.Length}{Tarsus length from posterior notch between tibia and tarsus to the last scale end, in millimeters}
-#'   \item{Wing.Length}{Length from carpal joint to longest primary feather tip, in millimeters}
-#'   \item{Kipps.Distance}{Length from first secondary feather tip to longest primary feather tip, in millimeters}
-#'   \item{Secondary1}{Length from carpal joint to first secondary feather tip, in millimeters}
-#'   \item{Hand-Wing.Index}{100*DK/Lw, where DK is Kipp's distance and Lw is wing length}
-#'   \item{Tail.Length}{Distance from longest rectrix tip to point where central rectrices protrude from skin, in millimeters}
-#'   \item{Mass}{Species average body mass, including both male and female, in grams}
+#'   \item{species}{
+#'     Character. Scientific species name.
+#'   }
+#'   \item{genus}{
+#'     Character. Genus name.
+#'   }
+#'   \item{family}{
+#'     Character. Family name based on BirdLife International taxonomy.
+#'   }
+#'   \item{Beak.Length_Culmen}{
+#'     Numeric. Beak length measured along the culmen from the beak tip
+#'     to the base of the skull, mm.
+#'   }
+#'   \item{Beak.Length_Nares}{
+#'     Numeric. Beak length from the anterior edge of the nares to the
+#'     beak tip, mm.
+#'   }
+#'   \item{Beak.Width}{
+#'     Numeric. Beak width at the anterior edge of the nares, mm.
+#'   }
+#'   \item{Beak.Depth}{
+#'     Numeric. Beak depth at the anterior edge of the nares, mm.
+#'   }
+#'   \item{Tarsus.Length}{
+#'     Numeric. Tarsus length from the posterior notch between the tibia
+#'     and tarsus to the end of the last scale of the acrotarsium, mm.
+#'   }
+#'   \item{Wing.Length}{
+#'     Numeric. Length from the carpal joint to the tip of the longest
+#'     primary feather on the unflattened wing, mm.
+#'   }
+#'   \item{Kipps.Distance}{
+#'     Numeric. Distance between the tip of the first outermost secondary
+#'     feather and the tip of the longest primary feather, mm. This value
+#'     was measured directly or calculated as \code{Wing.Length -
+#'     Secondary1}.
+#'   }
+#'   \item{Secondary1}{
+#'     Numeric. Length from the carpal joint to the tip of the first
+#'     outermost secondary feather, mm.
+#'   }
+#'   \item{Hand-Wing.Index}{
+#'     Numeric. Hand-wing index, calculated as
+#'     \code{100 * Kipps.Distance / Wing.Length}; dimensionless.
+#'   }
+#'   \item{Tail.Length}{
+#'     Numeric. Distance from the tip of the longest rectrix to the point
+#'     where the two central rectrices emerge from the skin, mm.
+#'   }
+#'   \item{Mass}{
+#'     Numeric. Species-level mean body mass across available individuals,
+#'     including both sexes, g.
+#'   }
 #' }
 #'
 #' @details
-#' This dataset provides comprehensive morphological measurements of birds,
-#' including beak, wing, tarsus, and body weight indicators.
-#' Data originates from a comprehensive study of bird morphological,
-#' ecological, and geographical characteristics.
+#' Values are species-level summaries provided by AVONET. The four beak
+#' measurements describe feeding morphology, whereas measurements of the
+#' tarsus, wing, secondary feathers, and tail describe locomotor morphology.
+#' The hand-wing index measures wing elongation and is commonly used as an
+#' indicator of flight efficiency and dispersal ability. Body mass represents
+#' overall body size.
 #'
-#' @note
-#' - Taxonomic information based on BirdLife International
-#' - Measurements represent species averages
-#' - Hand-Wing Index reflects flight capability and ecological adaptation
+#' This PNC data object contains the 11 morphological traits and associated
+#' taxonomic information. The ecological and geographical variables included
+#' in the complete AVONET release are not included. Missing values are
+#' represented by \code{NA}.
+#'
+#' @source
+#' AVONET data repository
+#' (\url{https://figshare.com/s/b990722d72a26b5bfead})
 #'
 #' @references
-#' Tobias, J. A., Sheard, C., Pigot, A. L., Devenish, A. J. M., Yang, J., Sayol, F., Neate-Clegg, M. H. C., Alioravainen, N., Weeks, T. L., Barber, R. A., Walkden, P. A., MacGregor, H. E. A., Jones, S. E. I., Vincent, C., Phillips, A. G., Marples, N. M., Montaño-Centellas, F. A., Leandro-Silva, V., Claramunt, S., Darski, B., et al. (2022). AVONET: morphological, ecological and geographical data for all birds. Ecology Letters, 25(3), 581-597.
-#' \doi{10.1111/ele.13898}
+#' Tobias, J. A., Sheard, C., Pigot, A. L., et al. (2022).
+#' AVONET: morphological, ecological and geographical data for all birds.
+#' Ecology Letters, 25, 581–597. \doi{10.1111/ele.13898}
 #'
 #' @examples
-#' data(AVONET)
+#' data("AVONET")
 #' head(AVONET)
 #'
+#' @keywords datasets
 "AVONET"

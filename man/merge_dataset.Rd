@@ -2,74 +2,94 @@
 % Please edit documentation in R/merge_dataset.R
 \name{merge_dataset}
 \alias{merge_dataset}
-\title{Merge Two Datasets Based on Species Column}
+\title{Merge Two Trait Datasets by Species}
 \usage{
 merge_dataset(main_data, additional_data, priority = "main")
 }
 \arguments{
-\item{main_data}{A data frame containing the primary dataset. Must include a 'species' column.}
+\item{main_data}{A data frame containing the primary dataset. It must
+include a `"species"` column containing non-missing, non-empty species
+names.}
 
-\item{additional_data}{A data frame containing the secondary dataset. Must include a 'species' column.}
+\item{additional_data}{A data frame containing the additional dataset. It
+must include a `"species"` column containing non-missing, non-empty
+species names.}
 
-\item{priority}{A character string specifying how to handle conflicts when both datasets
-contain non-missing values for the same species and column. Options are:
+\item{priority}{Character string specifying how overlapping non-missing
+values are resolved. Available options are:
 \itemize{
-  \item \code{"main"} (default): Use values from main_data
-  \item \code{"additional"}: Use values from additional_data
-  \item \code{"mean"}: Calculate mean for numeric values, use main_data for non-numeric
+  \item `"main"` retains the value from `main_data`. This is the default.
+  \item `"additional"` retains the value from `additional_data`.
+  \item `"mean"` uses the arithmetic mean of the two values when the
+    corresponding columns in both datasets are numeric. For non-numeric
+    columns, it retains the value from `main_data`.
 }}
 }
 \value{
-A data frame containing all unique species from both input datasets, with
-  all columns from both datasets. The 'species' column is placed first, followed
-  by all other columns in alphabetical order.
+A data frame containing all unique species and all variables present
+  in either input dataset. The `"species"` column is placed first. Species
+  retain their order from `main_data`, followed by species occurring only
+  in `additional_data`. Other columns retain their order from `main_data`,
+  followed by columns occurring only in `additional_data`.
 }
 \description{
-This function merges two data frames based on the 'species' column, handling
-missing values and column differences intelligently. It provides flexible
-options for resolving conflicts when the same species appears in both datasets.
+`merge_dataset()` combines two species-level trait datasets using the
+`"species"` column as the matching key. Species and variables occurring in
+either dataset are retained, and overlapping values are resolved using a
+user-selected priority rule.
 }
 \details{
-The function performs the following operations:
-\itemize{
-  \item Combines all unique species from both datasets
-  \item Includes all columns from both datasets
-  \item Handles missing values by using available non-missing values
-  \item Resolves conflicts based on the specified priority
-  \item For duplicate species within a dataset, only the first occurrence is used
-}
-}
-\note{
-\itemize{
-  \item Both input datasets must contain a 'species' column
-  \item If a species appears multiple times in a dataset, only the first occurrence is used
-  \item When priority is "mean", non-numeric values default to main_data values
-  \item The function preserves the original data types of columns
-}
+Species names are matched exactly. The function does not standardize
+taxonomic names, spelling, capitalization, or synonyms.
+
+Each input dataset is expected to contain no more than one row per species.
+If duplicate species are present, the function issues a warning and uses
+only the first occurrence of each species in that dataset.
+
+All columns other than `"species"` are merged using the selected priority
+rule, including trait variables and taxonomic metadata such as genus or
+family.
+
+For a given species and variable, a non-missing value is retained when the
+corresponding value in the other dataset is missing. The selected priority
+rule is used only when both datasets contain non-missing values.
+
+With `priority = "mean"`, averaging is performed only when the corresponding
+columns in both datasets are numeric. The two source values receive equal
+weight. When either value is missing, the available value is retained.
+For non-numeric columns, `priority = "mean"` has the same effect as
+`priority = "main"`.
+
+Factor columns are converted to character columns before merging. Variable
+names should be unique within each input dataset because duplicated column
+names are not resolved by the function.
 }
 \examples{
-# Create sample datasets
 main_data <- data.frame(
-  species = c("Abies alba", "Coussapoa trinervia", "Crataegus monogyna"),
-  genus = c("Abies", "Coussapoa", "Crataegus"),
-  family = c("Pinaceae", "Urticaceae", "Rosaceae"),
-  LA = c(NA, 2050.24, 449.15),
-  LeafN = c(13.10, 14.52, 17.46),
-  Seedmass = c(53.64, NA, 95.92),
-  stringsAsFactors = FALSE
+  species = c("Species a", "Species b"),
+  genus = c("Genus1", "Genus2"),
+  Trait1 = c(1, NA),
+  Trait2 = c(4, 6)
 )
 
 additional_data <- data.frame(
-  species = c("Abies alba", "Corydalis solida"),
-  genus = c("Abies", "Corydalis"),
-  family = c("Pinaceae", "Papaveraceae"),
-  LA = c(25.58, NA),
-  LMA = c(0.19, 0.2),
-  PlantHeight = c(53.66, 0.14),
-  stringsAsFactors = FALSE
+  species = c("Species a", "Species c"),
+  genus = c("Genus1", "Genus3"),
+  Trait1 = c(3, 5),
+  Trait3 = c(8, 9)
 )
 
-# Merge with main data priority (default)
-merge_dataset(main_data, additional_data)
+# Prioritize values from the main dataset
+merge_dataset(
+  main_data,
+  additional_data
+)
+
+# Average overlapping numeric values
+merge_dataset(
+  main_data,
+  additional_data,
+  priority = "mean"
+)
 
 }
